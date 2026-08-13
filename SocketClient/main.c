@@ -12,11 +12,11 @@ void readConsoleEntriesAndSendToServer(int socketFD);
 
 int main() {
 
-    int socketFD = createTCPIpv4Socket();
-    struct sockaddr_in *address = createIPv4Address("127.0.0.1", 2000);
+    int socketFD = createTCPIpv4Socket();   // created socket to connect to kernal(File discriptor)
+    struct sockaddr_in *address = createIPv4Address("127.0.0.1", 2000); //  It is used to give address of server using port number(port number is selected by us)
 
 
-    int result = connect(socketFD,address,sizeof (*address));
+    int result = connect(socketFD,address,sizeof (*address)); // connect cilent to server
 
     if(result == 0)
         printf("connection was successful\n");
